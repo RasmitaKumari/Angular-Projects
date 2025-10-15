@@ -1,0 +1,45 @@
+<h2>Employee Form</h2>
+<form [formGroup]="employeeForm" (ngSubmit)="saveEmployee()">
+  <div>
+    <label>Name:</label>
+    <input type="text" formControlName="name" placeholder="Enter employee name">
+  </div>
+
+  <div>
+    <label>Email:</label>
+    <input type="email" formControlName="email" placeholder="Enter email">
+  </div>
+
+  <div>
+    <label>Role:</label>
+    <input type="text" formControlName="role" placeholder="Enter role">
+  </div>
+
+  <button type="submit">{{ editEmployeeId ? 'Update' : 'Add' }}</button>
+</form>
+
+<hr>
+
+<h2>Employee List</h2>
+<table border="1" width="100%" cellspacing="0" cellpadding="5">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let emp of employees">
+      <td>{{ emp.name }}</td>
+      <td>{{ emp.email }}</td>
+      <td>{{ emp.role }}</td>
+      <td>
+        <button (click)="editEmployee(emp)">Edit</button>
+        <button (click)="deleteEmployee(emp.id)">Delete</button>
+        <button (click)="addProject(emp)">Add Project</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

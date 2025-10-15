@@ -1,0 +1,69 @@
+<h2>Add Project for {{ employee.name }}</h2>
+<form [formGroup]="projectForm" (ngSubmit)="saveProject()">
+  <div>
+    <label>Name:</label>
+    <input type="text" formControlName="name">
+  </div>
+
+  <div>
+    <label>Email:</label>
+    <input type="email" formControlName="email">
+  </div>
+
+  <div>
+    <label>Role:</label>
+    <input type="text" formControlName="role">
+  </div>
+
+  <div>
+    <label>Project Name:</label>
+    <input type="text" formControlName="projectName">
+  </div>
+
+  <div>
+    <label>Start Date:</label>
+    <input type="date" formControlName="startDate">
+  </div>
+
+  <div>
+    <label>Status:</label>
+    <input type="text" formControlName="status">
+  </div>
+
+  <button type="submit">Save Project</button>
+  <button type="button" (click)="cancel()">Back to Employee Page</button>
+</form>
+
+<hr>
+
+<h3>Projects for {{ employee.name }}</h3>
+<table border="1" width="100%" cellspacing="0" cellpadding="5" *ngIf="projects.length > 0">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Project Name</th>
+      <th>Start Date</th>
+      <th>Status</th>
+         <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let p of projects">
+      <td>{{ p.name }}</td>
+      <td>{{ p.email }}</td>
+      <td>{{ p.role }}</td>
+      <td>{{ p.projectName }}</td>
+      <td>{{ p.startDate }}</td>
+      <td>{{ p.status }}</td>
+      <td>
+        <button >Edit</button>
+        <button>Delete</button>
+     
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p *ngIf="projects.length === 0">No projects added yet.</p>
